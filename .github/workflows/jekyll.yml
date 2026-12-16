@@ -3,6 +3,8 @@ name: Deploy Jekyll site to Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,33 @@ jobs:
           bundler-cache: true
 
       # ruby/setup-ruby with bundler-cache: true installs Gemfile.lock dependencies.
+
+      - name: Refresh Google Scholar metrics with last published values as backup
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, re, datetime
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          def read(url):
+              with urlopen(url, timeout=12) as response:
+                  return response.read().decode()
+
+          try:
+              html = read("https://scholar.google.com/citations?user=00XArpMAAAAJ&hl=en")
+              cells = re.findall(r'class="gsc_rsb_std">([0-9,]+)<', html)
+              citations, h, i10 = [int(x.replace(",", "")) for x in cells[:6:2]]
+              data = dict(citations=citations, h=h, i10=i10, date=str(datetime.date.today()))
+          except Exception as error:
+              print(f"::warning::Scholar unavailable ({error}), restoring last published metrics")
+              data = json.loads(read("https://lingxijin.github.io/assets/scholar.json"))
+          assert all(type(data[k]) is int and 0 <= data[k] <= data["citations"] for k in ("citations", "h", "i10"))
+          assert data["citations"] > 0
+          datetime.date.fromisoformat(data["date"])
+          for path in ("_data/scholar_metrics.json", "assets/scholar.json"):
+              Path(path).write_text(json.dumps(data))
+          PY
 
       - name: Build site with Jekyll
         env:
