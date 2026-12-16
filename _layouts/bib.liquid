@@ -126,6 +126,11 @@
     <!-- Journal/conference labels and manuscript status belong with the citation, not the thumbnail. -->
     {% if entry.abbr or entry.status %}
       <div class="publication-labels">
+        {% if entry.key == 'li2026video' or entry.key == 'jin2026unpacking' %}
+          <span class="publication-venue">Scopus</span>
+          <span class="publication-venue">ESCI</span>
+          <span class="publication-venue" title="2026 新锐期刊分区表 · 教育学 1 区 · Top 期刊">Xinrui 2026 · Education Tier 1 · Top</span>
+        {% endif %}
         {% if entry.abbr %}
           {% assign publication_venue = site.data.venues[entry.abbr] %}
           {% if publication_venue and publication_venue.url %}
