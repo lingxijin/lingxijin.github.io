@@ -44,6 +44,9 @@ layout: default
               </span>
             {% endif %}
             <small>View profile ↗</small>
+            {% if metrics.citations %}
+              <span style="display:block;font-size:.72rem;color:var(--global-text-color-light);margin-top:4px">As of {{ metrics.date | date: "%b %-d, %Y" }}</span>
+            {% endif %}
           </a>
         {% endif %}
         {% if page.profile.more_info %}
