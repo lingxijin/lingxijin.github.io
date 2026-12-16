@@ -32,6 +32,20 @@ layout: default
             cache_bust=true
           %}
         {% endif %}
+        {% if site.data.socials.scholar_userid %}
+          {% assign metrics = site.data.scholar_metrics %}
+          <a class="scholar-note" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | url_encode }}&amp;hl=en" target="_blank" rel="noopener noreferrer">
+            <strong>Google Scholar <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></strong>
+            {% if metrics.citations %}
+              <span class="scholar-stats" title="Updated {{ metrics.date | escape }}">
+                <span><b>{{ metrics.citations }}</b>Citations</span>
+                <span><b>{{ metrics.h }}</b>h-index</span>
+                <span><b>{{ metrics.i10 }}</b>i10-index</span>
+              </span>
+            {% endif %}
+            <small>View profile ↗</small>
+          </a>
+        {% endif %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
