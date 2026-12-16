@@ -33,20 +33,17 @@ layout: default
           %}
         {% endif %}
         {% if site.data.socials.scholar_userid %}
-          {% assign metrics = site.data.scholar_metrics %}
+          {% assign metrics = page.scholar_metrics %}
           <a class="scholar-note" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | url_encode }}&amp;hl=en" target="_blank" rel="noopener noreferrer">
             <strong>Google Scholar <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></strong>
             {% if metrics.citations %}
-              <span class="scholar-stats" title="Updated {{ metrics.date | escape }}">
+              <span class="scholar-stats">
                 <span><b>{{ metrics.citations }}</b>Citations</span>
-                <span><b>{{ metrics.h }}</b>h-index</span>
-                <span><b>{{ metrics.i10 }}</b>i10-index</span>
+                <span><b>{{ metrics.h_index }}</b>h-index</span>
+                <span><b>{{ metrics.i10_index }}</b>i10-index</span>
               </span>
             {% endif %}
             <small>View profile ↗</small>
-            {% if metrics.citations %}
-              <span style="display:block;font-size:.72rem;color:var(--global-text-color-light);margin-top:4px">As of {{ metrics.date | date: "%b %-d, %Y" }}</span>
-            {% endif %}
           </a>
         {% endif %}
         {% if page.profile.more_info %}
