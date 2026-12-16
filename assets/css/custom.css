@@ -1,158 +1,84 @@
-/* Lingxi Jin — academic portfolio visual refresh
-   Intended path: assets/css/custom.css
-   Load AFTER assets/css/main.css in _includes/head.liquid.
-   Inspired by a restrained violet academic-site aesthetic; not an exact theme copy.
-*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+/* Shared academic site theme. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
 :root {
-  --global-theme-color: #7053b8;
-  --global-hover-color: #4f368a;
-  --global-text-color: #25252d;
-  --global-text-color-light: #636371;
-  --global-code-bg-color: #f7f5fb;
-  --global-divider-color: #e9e5ef;
+  --sky: #77bddf;
+  --ink: #222;
+  --note: #e5f3fa;
+  --wash: #f0f8fc;
+  --global-bg-color: #fafafa;
+  --global-card-bg-color: #fff;
+  --global-text-color: #333;
+  --global-text-color-light: #666;
+  --global-theme-color: #266d90;
+  --global-hover-color: #206385;
+  --global-hover-text-color: #fff;
+  --global-code-bg-color: #eff3f5;
+  --global-divider-color: #ededed;
 }
-
 html[data-theme="dark"] {
-  --global-theme-color: #b7a1f5;
-  --global-hover-color: #cbb9ff;
-  --global-hover-text-color: #211b2e;
-  --global-text-color: #efedf5;
-  --global-text-color-light: #b8b1c6;
-  --global-bg-color: #1e1b25;
-  --global-card-bg-color: #282431;
-  --global-code-bg-color: #292437;
-  --global-divider-color: #41394e;
+  --ink: #f3f7fa;
+  --note: #203847;
+  --wash: #1b2b36;
+  --global-bg-color: #151a1e;
+  --global-card-bg-color: #20272c;
+  --global-text-color: #e2e7eb;
+  --global-text-color-light: #afbbc4;
+  --global-theme-color: #90cee9;
+  --global-hover-color: #b9e5fa;
+  --global-hover-text-color: #15232b;
+  --global-code-bg-color: #202d35;
+  --global-divider-color: #34414a;
 }
-
+::selection { background: #77bddf55; }
 body, button, input, select, textarea {
-  font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: Inter, 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
-
-body {
-  font-size: 16px;
-  line-height: 1.75;
-  letter-spacing: -0.012em;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4, h5, h6, .navbar-brand {
-  font-family: 'Inter', 'Noto Sans KR', sans-serif;
-  letter-spacing: -0.028em;
-}
-
-h1, h2, h3 { font-weight: 700; }
-h1 { line-height: 1.25; }
-h2 { line-height: 1.35; }
-
-.post .post-header .post-title,
-.post-title {
-  font-weight: 750;
-  letter-spacing: -0.035em;
-}
-
+body { font-size: 14px; line-height: 1.8; font-weight: 400; }
+.container { max-width: 800px; }
+h1,h2,h3,h4,h5,h6,.post-title { color: var(--ink); font-weight: 600; line-height: 1.35; }
+h1,.post .post-header .post-title { font-size: 24px; font-weight: 700; line-height: 1.25; }
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+h4 { font-size: 16px; }
+h5,h6 { font-size: 14px; }
+small,.post-meta,footer { font-size: 12px; }
+.post article { overflow-wrap: anywhere; }
 .post article p { line-height: 1.8; }
-
-.navbar .navbar-brand { font-weight: 700; }
-.navbar .navbar-nav .nav-link {
+.post :is(p,li,td,.opportunity-text) a:not(.btn,.badge,.scholar-note,.award):not(:has(img, i, svg)) {
+  color: var(--ink);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  text-decoration: underline 1px #999;
+  text-underline-offset: 3px;
 }
-
-a { transition: color 150ms ease; }
-a:hover { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-/* Selected publications: slightly calmer spacing and stronger titles. */
-.publications ol.bibliography li {
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
+.post :is(p,li,td,.opportunity-text) a:not(.btn,.badge,.scholar-note,.award):is(:hover,:focus-visible) {
+  color: var(--global-hover-color);
+  text-decoration-color: var(--sky);
 }
-.publications ol.bibliography li .title {
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  line-height: 1.45;
-}
-
-/* Restrained responsive typography. */
+a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+#navbar { box-shadow: none; opacity: 1; }
+#navbar .navbar-brand.title { font-size: 15px; font-weight: 600 !important; }
+#navbar .nav-link { font-size: 13px; font-weight: 500; padding-inline: 6px; }
+#navbar .nav-item.active > .nav-link { font-weight: 600; text-decoration: underline 2px var(--sky); text-underline-offset: 5px; }
+#navbar .navbar-collapse.show { max-height: 75vh; overflow-y: auto; }
+.profile img { border-radius: 16px !important; box-shadow: none !important; }
 @media (max-width: 575px) {
-  body { font-size: 15px; line-height: 1.7; }
-  .post .post-header .post-title, .post-title { letter-spacing: -0.025em; }
+  .profile.float-right { float: none !important; max-width: 310px; margin: 0 auto 28px; }
 }
-
-
-/* Author name highlight */
-.publications .author em {
-  font-style: normal;
-  font-weight: 500;
-  color: inherit;
-  background: rgba(186, 160, 255, 0.16);
-  border: 1px solid rgba(186, 160, 255, 0.28);
-  padding: 1px 6px;
-  border-radius: 5px;
-  text-decoration: none;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.opportunity-callout { clear: both; margin: 24px 0; padding: 16px 20px; background: var(--wash); border-radius: 10px; }
+.opportunity-title { margin-bottom: 5px; color: var(--global-theme-color); font-weight: 600; }
+.opportunity-text strong { font-weight: 600; }
+.post .table, .post table td, .post table th { color: var(--global-text-color); font-size: 14px; }
+.post .news .table :is(th,td) { font-size: 13px; line-height: 1.65; padding: 6px 8px 6px 0; vertical-align: top; }
+.post .news .table th { font-size: 12px; font-weight: 500; color: var(--global-text-color-light); min-width: 86px; }
+.publications h2.bibliography { color: var(--global-text-color-light); font-size: 18px; }
+.publications ol.bibliography li { padding-block: 10px; }
+.publications ol.bibliography li .title { font-weight: 600; line-height: 1.5; color: var(--ink); }
+.publications ol.bibliography li .author em {
+  font-style: normal; font-weight: 600; border: 0; text-decoration: none;
+  background: linear-gradient(transparent 75%, #77bddf55 75%);
 }
-
-/* Dark mode */
-html[data-theme="dark"] .publications .author em {
-  color: #f3ecff;
-  background: rgba(186, 160, 255, 0.18);
-  border-color: rgba(186, 160, 255, 0.30);
-}
-/* =========================================================
-   OPEN TO OPPORTUNITIES
-   ========================================================= */
-
-.opportunity-callout {
-  margin-top: 1.8rem;
-  padding: 1.15rem 1.35rem;
-
-  border-left: 4px solid #8667a2;
-  border-radius: 8px;
-
-  background: rgba(134, 103, 162, 0.08);
-}
-
-.opportunity-title {
-  margin-bottom: 0.45rem;
-
-  color: #765890;
-
-  font-size: 0.88rem;
-  font-weight: 750;
-
-  letter-spacing: 0.03em;
-}
-
-.opportunity-text {
-  color: var(--global-text-color);
-
-  font-size: 0.96rem;
-  line-height: 1.65;
-}
-
-.opportunity-text strong {
-  font-weight: 700;
-}
-
-.opportunity-text a {
-  font-weight: 600;
-}
-
-
-/* Dark mode */
-
-html[data-theme="dark"] .opportunity-callout {
-  background: rgba(166, 137, 192, 0.10);
-  border-left-color: #b69aca;
-}
-
-html[data-theme="dark"] .opportunity-title {
-  color: #c8add9;
-}
-
+.publications .publication-venue { background: var(--note); border-radius: 12px; padding: 1px 9px; }
 /* Publication thumbnails: a consistent frame without cropping figures. */
 .publications ol.bibliography li img.preview {
   display: block;
@@ -173,23 +99,19 @@ html[data-theme="dark"] .opportunity-title {
 }
 .publications ol.bibliography li .publication-status {
   color: var(--global-text-color-light);
-  font-size: 0.87rem;
+  font-size: 12px;
   font-style: italic;
 }
 .publications ol.bibliography li .publication-venue {
   color: var(--global-theme-color);
-  font-size: 0.82rem;
+  font-size: 12px;
   font-weight: 600;
 }
 
 
 /* Scholar note under the homepage portrait */
 .profile .scholar-note {
-  --paper: #fff8e9;
-  --global-theme-color: #7053b8;
-  --global-text-color: #25252d;
-  --global-text-color-light: #636371;
-  box-shadow: 0 3px 12px rgba(55, 40, 22, .07);
+  --paper: var(--note);
   display: block;
   position: relative;
   margin: 24px 2px 20px;
@@ -201,10 +123,9 @@ html[data-theme="dark"] .opportunity-title {
   transform: rotate(-1.5deg);
   transition: transform .2s ease;
   container-type: inline-size;
-  font-size: .95rem;
+  font-size: 14px;
   line-height: 1.4;
 }
-html[data-theme="dark"] .profile .scholar-note { --paper: #f8efd9; }
 .scholar-note::before {
   content: "";
   position: absolute;
@@ -219,7 +140,8 @@ html[data-theme="dark"] .profile .scholar-note { --paper: #f8efd9; }
   transform: rotate(0);
   text-decoration: none;
 }
-.scholar-note strong { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.scholar-stats span { color: inherit; }
+.scholar-note strong { color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .scholar-stats {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1.15fr;
@@ -234,7 +156,7 @@ html[data-theme="dark"] .profile .scholar-note { --paper: #f8efd9; }
   font-size: clamp(20px, 12cqi, 30px);
   font-weight: 700;
 }
-.scholar-note small { display: block; margin-top: 8px; font-weight: 600; font-size: .82rem; }
+.scholar-note small { display: block; margin-top: 8px; font-weight: 600; font-size: 12px; }
 @container (max-width: 155px) {
   .scholar-stats { display: block; }
   .scholar-stats span { display: flex; align-items: center; justify-content: space-between; }
