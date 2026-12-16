@@ -69,9 +69,32 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
 .post .table, .post table td, .post table th { color: var(--global-text-color); font-size: 14px; }
 .post .news .table :is(th,td) { font-size: 13px; line-height: 1.65; padding: 6px 8px 6px 0; vertical-align: top; }
 .post .news .table th { font-size: 12px; font-weight: 500; color: var(--global-text-color-light); min-width: 86px; }
-.publications h2.bibliography { color: var(--global-text-color-light); font-size: 18px; }
+/* Shared hierarchy for all award and publication entries, including selected papers. */
+.post .awards-page .award-year, .publications h2.bibliography {
+  font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--global-theme-color);
+}
+.post .awards-page .award-name, .publications ol.bibliography li .title {
+  font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--ink);
+}
+.post .awards-page .award-details, .publications ol.bibliography li .periodical {
+  font-size: 13px; line-height: 1.65; color: var(--global-text-color-light);
+}
+.post .awards-page .award-details a, .publications ol.bibliography li .author .more-authors {
+  color: var(--global-theme-color); text-underline-offset: 3px;
+}
+.publications ol.bibliography li .periodical :is(em,span,strong) { color: inherit; }
+.publications ol.bibliography li .author { font-size: 13px; color: var(--global-text-color); line-height: 1.65; margin-top: 3px; }
+.publications ol.bibliography li .links a.btn {
+  font: 500 12px/1.5 Inter, 'Noto Sans KR', sans-serif;
+  text-transform: none; color: var(--global-theme-color); border-color: var(--global-divider-color);
+  padding: 3px 10px; border-radius: 6px;
+}
+.publications ol.bibliography li .links a.award.btn { border-color: var(--sky); }
+.publications ol.bibliography li .links a.btn:hover { background: var(--note); color: var(--global-hover-color); }
+.publications ol.bibliography li .hidden :is(p,div) { font-size: 13px; line-height: 1.7; }
+#bibsearch { font-size: 13px; color: var(--global-text-color); background: var(--global-card-bg-color); border-color: var(--global-divider-color); }
+#bibsearch:focus { border-color: var(--sky); }
 .publications ol.bibliography li { padding-block: 10px; }
-.publications ol.bibliography li .title { font-weight: 600; line-height: 1.5; color: var(--ink); }
 .publications ol.bibliography li .author em {
   font-style: normal; font-weight: 600; border: 0; text-decoration: none;
   background: linear-gradient(transparent 75%, #77bddf55 75%);
@@ -164,4 +187,40 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
 }
 @media (prefers-reduced-motion: reduce) {
   .profile .scholar-note { transition: none; transform: none; }
+}
+
+/* Section content across navigation pages. */
+.post .timeline time { font-size: 15px; font-weight: 600; color: var(--global-theme-color); }
+.post .service-item, .post .outdoors-title { font-size: 14px; font-weight: 500; line-height: 1.65; color: var(--ink); }
+.post .service-item b { font-weight: 600; }
+.post .service-role, .post .outdoors-location, .post .desc {
+  font-size: 13px; font-weight: 400; color: var(--global-text-color-light); line-height: 1.65;
+}
+.post .outdoors-card:hover .outdoors-title { color: var(--global-theme-color); }
+.post .news .news-title { font-size: 13px; font-weight: 500; }
+.post .news .news-title:hover { color: var(--global-hover-color); }
+
+/* Keep network categories distinct while matching the site's interface. */
+body {
+  --collab-bg: var(--global-bg-color);
+  --collab-text: var(--global-text-color);
+  --collab-text-secondary: var(--global-text-color-light);
+  --collab-text-strong: var(--ink);
+  --collab-link-active: var(--global-theme-color);
+  --collab-popover: var(--global-card-bg-color);
+}
+.post .collab-view-btn, .post .collab-reset { font-size: 13px; font-weight: 500; }
+.post .collab-view-btn.active, .post .collab-reset:hover {
+  color: var(--global-theme-color); background: var(--note); border-color: var(--sky);
+}
+.post .collab-hint, .post .collab-legend-row, .post .collab-legend-title,
+body .collab-popover-section-title { font-size: 12px; }
+body .collab-popover-title, body .collab-popover-count { font-size: 14px; font-weight: 600; }
+body .collab-popover-meta, body .collab-popover-row { font-size: 13px; }
+.post .collab-label { font-size: 15px; font-weight: 600; }
+.post .collab-center-node .collab-label { font-size: 18px; font-weight: 700; }
+@media (max-width: 600px) {
+  .post .collab-label { font-size: 13px; }
+  .post .collab-center-node .collab-label { font-size: 16px; }
+  .post .collab-view-btn { padding: 7px 10px; }
 }
