@@ -5,7 +5,6 @@
   --sky: #77bddf;
   --ink: #222;
   --note: #e5f3fa;
-  --wash: #f0f8fc;
   --global-bg-color: #fafafa;
   --global-card-bg-color: #fff;
   --global-text-color: #333;
@@ -19,7 +18,6 @@
 html[data-theme="dark"] {
   --ink: #f3f7fa;
   --note: #203847;
-  --wash: #1b2b36;
   --global-bg-color: #151a1e;
   --global-card-bg-color: #20272c;
   --global-text-color: #e2e7eb;
@@ -65,8 +63,8 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
 @media (max-width: 575px) {
   .profile.float-right { float: none !important; max-width: 310px; margin: 0 auto 28px; }
 }
-.opportunity-callout { clear: both; margin: 24px 0; padding: 16px 20px; background: var(--wash); border-radius: 10px; }
-.opportunity-title { margin-bottom: 5px; color: var(--global-theme-color); font-weight: 600; }
+.opportunity-callout { clear: both; margin: 24px 0; padding: 18px 0 0; border-top: 1px solid var(--global-divider-color); }
+.opportunity-title { margin-bottom: 5px; color: var(--ink); font-weight: 600; }
 .opportunity-text strong { font-weight: 600; }
 .post .table, .post table td, .post table th { color: var(--global-text-color); font-size: 14px; }
 .post .news .table :is(th,td) { font-size: 13px; line-height: 1.65; padding: 6px 8px 6px 0; vertical-align: top; }
@@ -111,7 +109,8 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
 
 /* Scholar note under the homepage portrait */
 .profile .scholar-note {
-  --paper: var(--note);
+  --paper: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
   display: block;
   position: relative;
   margin: 24px 2px 20px;
@@ -129,7 +128,9 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
 .scholar-note::before {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -10px;
+  border-top: 1px solid var(--global-divider-color);
+  border-left: 1px solid var(--global-divider-color);
   left: 15%;
   width: 18px;
   height: 18px;
@@ -141,7 +142,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--sky); outline-of
   text-decoration: none;
 }
 .scholar-stats span { color: inherit; }
-.scholar-note strong { color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.scholar-note strong { color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .scholar-stats {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1.15fr;
