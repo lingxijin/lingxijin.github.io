@@ -5,7 +5,7 @@ permalink: /
 subtitle: <a href='#'>Ph.D. Candidate in Educational Technology</a>(Lingxi is on the job market!)
 
 scholar_metrics:
-  citations: 107
+  citations: 108
   h_index: 5
   i10_index: 4
 
