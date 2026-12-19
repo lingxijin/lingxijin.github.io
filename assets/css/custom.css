@@ -224,3 +224,32 @@ body .collab-popover-meta, body .collab-popover-row { font-size: 13px; }
   .post .collab-center-node .collab-label { font-size: 16px; }
   .post .collab-view-btn { padding: 7px 10px; }
 }
+
+/* Homepage job-market announcement */
+.post-header .desc:has(.job-market) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.post-header .desc .job-market {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--sky);
+  border-radius: 999px;
+  background: var(--note);
+  color: var(--global-theme-color);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.job-market::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
