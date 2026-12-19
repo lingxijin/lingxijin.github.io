@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Ph.D. Candidate in Educational Technology</a>(Lingxi is on the job market!)
+subtitle: <a href='#'>Ph.D. Candidate in Educational Technology</a> <span class="job-market">Lingxi is on the job market!</span>
 
 scholar_metrics:
   citations: 108
